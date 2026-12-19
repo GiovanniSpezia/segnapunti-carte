@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Segnapunti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family="Alegreya Sans"+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/stile.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2710%27 fill=%27%2317603f%27/%3E%3Ccircle cx=%2724%27 cy=%2724%27 r=%2713%27 fill=%27%23e8b931%27/%3E%3Ccircle cx=%2724%27 cy=%2724%27 r=%276%27 fill=%27%23c8102e%27/%3E%3C/svg%3E"><meta name="theme-color" content="#17603f">
+</head>
+<body>
+<div id="home" class="wrap">
+  <header><h1>Segnapunti</h1><p>Carte napoletane: scegli il gioco e segna i punti al tavolo.</p></header>
+  <div class="warn" id="warn" hidden><b>Così aperto, il file non riesce a salvare i dati.</b> Aprilo con Chrome: altrimenti punti e giocatori si perdono quando lo chiudi.</div>
+  <div class="games">
+    <button class="game" data-go="cirulla">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#f2b632" stroke="#b37d0e" stroke-width="3"/><circle cx="24" cy="24" r="9" fill="#d7263d"/><circle cx="24" cy="24" r="3.5" fill="#f2b632"/></svg>
+      <h2>Cirulla</h2><span class="sub">Scope, accusi, primiera · fino a 51</span><span class="st" id="st-cirulla"></span><span class="live" id="lv-cirulla" hidden>In diretta</span>
+    </button>
+    <button class="game" data-go="scopa">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l4 7v21h-8V10z" fill="#c9d3de" stroke="#56606b" stroke-width="2" stroke-linejoin="round"/><path d="M13 32h22" stroke="#b37d0e" stroke-width="4.5" stroke-linecap="round"/><path d="M24 34v10" stroke="#6b3f12" stroke-width="5" stroke-linecap="round"/></svg>
+      <h2>Scopa</h2><span class="sub">In 2, in 3 o a coppie · fino a 11</span><span class="st" id="st-scopa"></span><span class="live" id="lv-scopa" hidden>In diretta</span>
+    </button>
+    <button class="game" data-go="scopone">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="20" height="30" rx="3" fill="#fff" stroke="#b9a777" stroke-width="2" transform="rotate(-12 17 24)"/><rect x="19" y="8" width="20" height="30" rx="3" fill="#fff" stroke="#b9a777" stroke-width="2" transform="rotate(10 29 23)"/><circle cx="29" cy="23" r="5.5" fill="#d7263d"/></svg>
+      <h2>Scopone</h2><span class="sub">Scientifico, 2 coppie · fino a 11</span><span class="st" id="st-scopone"></span><span class="live" id="lv-scopone" hidden>In diretta</span>
+    </button>
+    <button class="game" data-go="briscola">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8h20l-2 14a8 8 0 0 1-16 0z" fill="#d7263d" stroke="#8f1424" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 30v8M16 40h16" stroke="#b37d0e" stroke-width="4" stroke-linecap="round"/></svg>
+      <h2>Briscola</h2><span class="sub">1 contro 1, coppie, chiamata a 5</span><span class="st" id="st-briscola"></span><span class="live" id="lv-briscola" hidden>In diretta</span>
+    </button>
+  </div>
+  <section class="pane">
+    <h2>Giocatori</h2>
+    <p class="hint">Una sola lista per tutti i giochi. Crea i gruppi (amici, famiglia…): il gruppo che tieni selezionato qui è quello che ti viene proposto quando scegli i nomi in una partita.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="gbody"></div>
+  </section>
+  <section class="pane" id="statsPane">
+    <h2>Statistiche</h2>
+    <p class="hint" id="stHint"></p>
+    <div class="tabs" id="stGames"></div>
+    <div id="stBody"></div>
+  </section>
+  <!-- impostazione del server della diretta: nascosta, l'indirizzo è già nel file -->
+  <section class="pane" hidden>
+    <h2>Diretta</h2>
+    <p class="hint">Il server che passa i punti a chi segue: il NAS di casa. Tutti i telefoni devono usare lo stesso indirizzo; se il file te l'ha mandato chi ha il server, è già impostato.</p>
+    <form id="fSrv" class="row rw"><input id="iSrv" style="flex:1 1 220px;width:auto" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="https://nome.myqnapcloud.com:8443" aria-label="Indirizzo del server della diretta"><button class="btn pri" type="submit">Salva e prova</button></form>
+    <p class="msg" id="srvMsg" role="status"></p>
+  </section>
+  <section class="pane">
+    <h2>Backup di tutto</h2>
+    <p class="hint">Un solo codice, o un file, con giocatori, gruppi, partite e statistiche di tutti i giochi. Serve per passare a un altro telefono o per stare tranquilli.</p>
+    <div id="spUse"></div>
+    <div class="row rw"><button class="btn pri" data-bk="file">Scarica file di backup</button><button class="btn" data-bk="copy">Copia codice</button></div>
+    <textarea id="bkOut" readonly aria-label="Codice di backup" hidden></textarea>
+    <p class="lbl">Ripristina da un backup</p>
+    <textarea id="bkIn" aria-label="Codice da ripristinare" placeholder="Incolla qui il codice che inizia con SEGNA1, oppure carica il file"></textarea>
+    <div class="row rw" style="margin-top:8px"><label class="btn">Carica file<input type="file" id="bkFile" accept=".txt,text/plain" hidden></label><button class="btn del" data-bk="restore">Ripristina</button></div>
+    <p class="msg" id="bkMsg" role="status"></p>
+  </section>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
