@@ -73,5 +73,6 @@
 <div id="tv" hidden></div>
 
 <script src="js/briscola.js"></script>
+<script>/* copia del sito sul telefono: si apre anche senza internet (sw.js) */if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
